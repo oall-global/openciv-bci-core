@@ -40,7 +40,7 @@
 
 ## 环境与构建
 
-见 [README · 开发环境](README.md#开发环境)。
+见 [README · 开发环境](README.zh-CN.md#开发环境)。
 
 ## 概念手册
 

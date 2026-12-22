@@ -1,40 +1,44 @@
-# 开源文明 BCI-001 · 核心
+# OALL BCI-001 · Core
 
-开源文明 BCI-001 的基础部分：连接 16 通道脑电设备，采集、保存和处理脑电，并通过本机接口交给你自己的程序。数据只留在本机或手机上。
+English · [中文](README.zh-CN.md)
 
-> 本软件是电子产品配套软件，不是医疗器械，不用于诊断或治疗。
+The foundation of OALL BCI-001: connect a 16-channel EEG headset, acquire, save and process brain signals, and pass them to your own programs through a local interface. Your data stays on your computer or phone.
 
-## 包含什么
+> This is companion software for a consumer electronics product. It is not a medical device and is not intended for diagnosis or treatment.
+>
+> The app, the concept manual and most of the documentation are currently in Chinese only. The desktop app and its installer are named OpenCiv BCI-001 (开源文明 BCI-001).
 
-| 部分 | 内容 |
+## What is included
+
+| Part | Contents |
 |---|---|
-| 设备连接 | USB 配对设备的 Wi-Fi（连家中 Wi-Fi 或设备热点），之后通过 Wi-Fi 采集；也可用 USB 串口。设备自动发现，断流自动重连 |
-| 采集 | BrainFlow 读取 Cyton + Daisy 兼容的 16 通道数据，按采集时间对齐（处理 Wi-Fi 积压和时钟偏差） |
-| 信号处理 | 与 OpenBCI GUI 一致的显示滤波（5–50 Hz 带通、去除 50/60 Hz 工频）、µVrms、饱和判断；功率谱、δ θ α β γ 频段能量、相对基线；电极接触判断与 Fp1 阻抗测量 |
-| 信号工作台 | 时间序列、功率谱、频段能量、头皮图、3D 大脑和时间轴；五种布局；佩戴检查 |
-| 保存 | 「录制脑电」保存原始数据和标记；「脑电数据库」列出全部记录，可回放、重命名、删除、看数据详情，导出 BDF；会话可导出为 BIDS |
-| 开发接口 | 本机 WebSocket（`ws://127.0.0.1:8765`），提供原始脑电、频段能量、标记等；默认关闭，需要每次开启时生成的密钥。示例在 [`developer-kit/`](developer-kit/) |
-| 概念手册 | 脑电、电极、信号质量和信号处理的概念；界面上的「?」链接到这里。内容在 [`content/glossary/`](content/glossary/) |
-| 微信小程序 | `wechat/`：添加脑机接口（配对）、信号工作台、录制脑电、脑电数据库。采集和处理用 `src/engine-ts/`（TypeScript） |
+| Device connection | Set up the headset's Wi-Fi over USB (your home network or the headset's own hotspot), then acquire over Wi-Fi; a USB serial connection also works. Devices are discovered automatically, and a dropped stream reconnects automatically |
+| Acquisition | BrainFlow reads 16-channel data compatible with Cyton + Daisy, aligned by acquisition time (handles Wi-Fi backlog and clock drift) |
+| Signal processing | Display filtering (5–50 Hz band-pass, 50/60 Hz mains removal), µVrms and railed detection that match OpenBCI GUI; power spectrum, δ θ α β γ band power, values relative to a baseline; electrode contact checks and Fp1 impedance measurement |
+| Signal workbench | Time series, power spectrum, band power, scalp map, 3D brain and timeline; five layouts; fit check |
+| Saving | Record EEG (录制脑电) saves the raw data and your markers. The EEG library (脑电数据库) lists every recording: replay, rename, delete, inspect, or export to BDF. Sessions can be exported to BIDS |
+| Developer interface | A local WebSocket (`ws://127.0.0.1:8765`) with raw EEG, band power, markers and more. Off by default; requires a key generated each time it is turned on. Examples in [`developer-kit/`](developer-kit/) |
+| Concept manual | Concepts of EEG, electrodes, signal quality and signal processing; the "?" marks in the app link here. Content in [`content/glossary/`](content/glossary/) |
+| WeChat mini program | `wechat/`: add a headset (pairing), signal workbench, EEG recording and EEG library. Acquisition and processing use `src/engine-ts/` (TypeScript) |
 
-## 数据与隐私
+## Data and privacy
 
-- 没有账户，不连接云端，不上传任何数据。
-- 只有你主动录制时才保存脑电，保存在本机的应用数据目录（`%APPDATA%\OpenCiv-BCI-001`），可在应用中打开所在文件夹或删除。
-- 开发接口默认关闭，只监听本机（127.0.0.1）。
+- No account, no cloud connection, nothing is uploaded.
+- EEG is saved only when you choose to record. Recordings stay in the app's data folder on your computer (`%APPDATA%\OpenCiv-BCI-001`); you can open that folder or delete recordings from the app.
+- The developer interface is off by default and listens only on your own computer (127.0.0.1).
 
-## 开发环境
+## Development environment
 
-| 软件 | 版本 | 用途 |
+| Software | Version | Used for |
 |---|---|---|
-| Windows | 10 / 11，64 位 | 桌面端开发与打包 |
-| [Node.js](https://nodejs.org/) | 22 | 界面、Electron、测试 |
-| [Python](https://www.python.org/) | 3.13 | 采集引擎（BrainFlow） |
-| 微信开发者工具 | 任意较新版本 | 只在开发小程序时需要 |
+| Windows | 10 / 11, 64-bit | Desktop development and packaging |
+| [Node.js](https://nodejs.org/) | 22 | Interface, Electron, tests |
+| [Python](https://www.python.org/) | 3.13 | Acquisition engine (BrainFlow) |
+| WeChat DevTools | any recent version | Only for mini program development |
 
-### 第一次配置（Windows）
+### First-time setup (Windows)
 
-在项目根目录（PowerShell）：
+In the project root (PowerShell):
 
 ```powershell
 npm.cmd ci
@@ -43,9 +47,9 @@ engine/.venv/Scripts/python.exe -m pip install -r engine/requirements-lock.txt
 engine/.venv/Scripts/python.exe -m pip install -r engine/requirements-dev.txt
 ```
 
-引擎必须装在 `engine/.venv`：开发时桌面端直接用 `engine/.venv/Scripts/python.exe` 启动 `engine/main.py`。
+The engine must be installed in `engine/.venv`: in development the desktop app starts `engine/main.py` directly with `engine/.venv/Scripts/python.exe`.
 
-### macOS（Conda）
+### macOS (Conda)
 
 ```bash
 conda env create -f environment-macos.yml
@@ -55,69 +59,69 @@ npm run build
 npm run start:mac
 ```
 
-没有硬件时用 `npm run start:demo`。Mac 的 Python 依赖锁在 `engine/requirements-macos-lock.txt`。
+Without hardware, use `npm run start:demo`. Python dependencies for macOS are locked in `engine/requirements-macos-lock.txt`.
 
-### 运行
+### Run
 
 ```powershell
 npm.cmd run build
 npm.cmd start
 ```
 
-不需要脑电设备也能开发：
+You can develop without an EEG headset:
 
 ```powershell
 npm.cmd start -- --demo
 ```
 
-`--demo` 启动开发版并自动连接模拟设备（只用于开发和测试，应用界面里没有模拟设备）。改了界面后需要重新 `npm run build`；改了引擎（`engine/*.py`）只需重启应用。
+`--demo` starts the development build and connects to a simulated device automatically (for development and tests only; the app itself does not offer a simulated device). After changing the interface, run `npm run build` again; after changing the engine (`engine/*.py`), just restart the app.
 
-### 微信小程序
+### WeChat mini program
 
 ```powershell
 npm.cmd run build:wechat
 ```
 
-把 `src/wechat/`、`src/engine-ts/` 等打包成小程序用的 `wechat/lib/core.js`、`wechat/lib/openbci.js`、`wechat/lib/jsqr.js` 和 `wechat/moment/lib/card.js`。然后用微信开发者工具导入 `wechat/` 目录；`project.config.json` 里的 AppID 需要换成你自己的。开发版打开时加 `?demo=1` 会连接模拟设备。
+This bundles `src/wechat/`, `src/engine-ts/` and related code into the files the mini program uses: `wechat/lib/core.js`, `wechat/lib/openbci.js`, `wechat/lib/jsqr.js` and `wechat/moment/lib/card.js`. Then import the `wechat/` folder in WeChat DevTools and replace the AppID in `project.config.json` with your own. In a development build, opening with `?demo=1` connects to a simulated device.
 
-### 打包 Windows 安装包
+### Build the Windows installer
 
-先编译引擎，再打包。打包只会放入 `engine/dist` 里已有的引擎：
+Compile the engine first, then package. Packaging only includes the engine already in `engine/dist`:
 
 ```powershell
 engine/.venv/Scripts/python.exe -m PyInstaller --clean --noconfirm --onedir --name neurolink-engine --collect-all brainflow --distpath engine/dist --workpath engine/build --specpath engine engine/main.py
 npm.cmd run package
 ```
 
-安装包输出到 `release/OpenCiv-BCI-001-Setup-<版本>.exe`。
+The installer is written to `release/OpenCiv-BCI-001-Setup-<version>.exe`.
 
-## 测试
+## Tests
 
 ```powershell
 npm.cmd test
 ```
 
-全部测试不需要硬件：单元测试、引擎测试（Python）和桌面界面测试（Electron + 模拟设备）。修改时用 `npm run test:changed` 只跑相关的测试，`npm run test:quick` 只跑单元和引擎测试。`tests/manual_*`、`capture-*`、`profile-*` 和 `*-current-connection` 需要真实设备，不在自动测试里。
+None of these tests need hardware: unit tests, engine tests (Python) and desktop interface tests (Electron with a simulated device). While working, `npm run test:changed` runs only the related tests, and `npm run test:quick` runs only the unit and engine tests. `tests/manual_*`, `capture-*`, `profile-*` and `*-current-connection` need a real device and are not part of the automated tests.
 
-类型检查与构建：`npm run build`；格式：`npm run format:check`（Prettier 和 ruff）。
+Type check and build: `npm run build`. Format: `npm run format:check` (Prettier and ruff).
 
-## 目录结构
+## Repository layout
 
-| 目录 | 内容 |
+| Folder | Contents |
 |---|---|
-| `src/` | 桌面界面（React）；`src/wechat/`、`src/engine-ts/` 是小程序的采集与处理 |
-| `electron/` | 桌面端：窗口、受限的 preload 接口、引擎管理、开发接口、本机存储（录制、会话、数据库、导出） |
-| `engine/` | Python 引擎：BrainFlow 采集、时间对齐、滤波与频谱、饱和与接触判断、配网 |
-| `wechat/` | 微信小程序 |
-| `content/glossary/` | 概念手册（Markdown），编写指南见其中的 README |
-| `developer-kit/` | 开发接口示例（Python、Node.js） |
-| `docs/` | 原则、会话数据格式、配网说明 |
-| `tests/` | 自动化测试 |
+| `src/` | Desktop interface (React); `src/wechat/` and `src/engine-ts/` are the mini program's acquisition and processing |
+| `electron/` | Desktop shell: windows, the restricted preload API, engine management, developer interface, local storage (recordings, sessions, library, export) |
+| `engine/` | Python engine: BrainFlow acquisition, time alignment, filtering and spectrum, railed and contact checks, Wi-Fi setup |
+| `wechat/` | WeChat mini program |
+| `content/glossary/` | Concept manual (Markdown); see the README there for the writing guide |
+| `developer-kit/` | Developer interface examples (Python, Node.js) |
+| `docs/` | Principles, session data format, Wi-Fi setup notes |
+| `tests/` | Automated tests |
 
-## 参与
+## Contributing
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md) 和 [原则](docs/product-principles.md)。
+See [CONTRIBUTING.md](CONTRIBUTING.md) (with an [English summary](CONTRIBUTING.md#english-summary)) and the [principles](docs/product-principles.md) (in Chinese).
 
-## 许可
+## License
 
-[MIT](LICENSE)。第三方组件见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+[MIT](LICENSE). Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
